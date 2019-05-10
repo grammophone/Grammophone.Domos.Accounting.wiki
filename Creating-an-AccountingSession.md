@@ -1,4 +1,4 @@
-## Creating an `AccountingSession`
+## How to use the constructors of `AccountingSession`
 In order to construct an `AccountingSession` derivative, a configuration section name must be provided
 where dependencies are defined in Unity syntax, 
 an acting user must be specified and optionally a domain container must be supplied,
