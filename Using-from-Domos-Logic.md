@@ -1,4 +1,4 @@
-## Invoking methods in a `AccountingSession` from a Domos Logic `Manager`
+## Invoking methods in an `AccountingSession` from a Domos Logic `Manager`
 
 In typical Domos Logic architectures, for an additional line of defense,
 most of the accounting entities are setup to be protected by Domos entity access security
