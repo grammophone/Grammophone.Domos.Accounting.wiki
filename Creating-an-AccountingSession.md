@@ -9,5 +9,10 @@ The dependencies defined in the configuration section are available through the 
 
 When used by a [Grammophone.Domos.Logic](https://github.com/grammophone/Grammophone.Domos.Logic) manager,
 an `AccountingSession` can share the same configuration section with the logic layer, so things like
-domain container resolution and others don't need to be specified twice.
+domain container resolution and others don't need to be specified twice. In addition, when used by
+a manager, use the constructor which requires an existing domain container and pass the manager's
+`DomainContainer` property. This ensures that:
 
+* Any operations in the accounting session roll under any existing transaction scope.
+* As a consequence of the first point, database deadlocks are avoided.
+* Domos entity access security is observed, which is defined at the logic layer, unless specifically overriden.
