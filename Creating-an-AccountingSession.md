@@ -7,7 +7,7 @@ The acting user can be either passed directly or a lambda expression defining he
 
 The dependencies defined in the configuration section are available through the `Settings` property.
 
-When used by a [Grammophone.Domos.Logic](https://github.com/grammophone/Grammophone.Domos.Logic) manager,
+When used by a [Grammophone.Domos.Logic](https://github.com/grammophone/Grammophone.Domos.Logic) `Manager`,
 an `AccountingSession` can share the same configuration section with the logic layer, so things like
 domain container resolution and others don't need to be specified twice. In addition, when used by
 a manager, use the constructor which requires an existing domain container and pass the manager's
