@@ -49,5 +49,5 @@ otherwise the consuming of the event must be either retried or a different event
 Use method `GetFundsTransferEventException` of `AccountingSession` to
 obtain the exception recorded in the event, if any. Events with digestion failures are automatically recorded
 by Domos Logic components which understand funds transfer communication, like `FundsTransferManager`
-and `WorkflowFundsTransferManager`. Form more information, see
+and `WorkflowFundsTransferManager`. For more information, see
 Domos [Logic](https://github.com/grammophone/Grammophone.Domos.Logic).
