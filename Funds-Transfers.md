@@ -1,6 +1,7 @@
 ## Overview
 Domos supports funds transfers through financial institution gateways directly. A request for a funds transfer is
-captured in `FundsTransferRequest` entities. A request references two accounts; one in property `MainAccount`
+captured in `FundsTransferRequest` entities. A request captures the `Amount` transferred,
+the encrypted banking information submitted to the gateway and references two accounts; one in property `MainAccount`
 which is the target of the amount transferred, ingoing or outgoing, and if the operation is outgoing,
 it also references in property `TransferAccount` the account which holds the amount under transfer.
 The history of each request is captured the `Events` its property,
