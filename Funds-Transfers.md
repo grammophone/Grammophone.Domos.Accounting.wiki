@@ -41,4 +41,13 @@ connection with the Workflow of Domos Logic.
 See [Interface to Logic's Workflow](https://github.com/grammophone/Grammophone.Domos.Accounting/wiki/Interface-to-Logic's-Workflow)
 if a workflow state transition is bound to a funds transfer operation.
 
-
+The above standard or additional accounting only runs if the event is successfully digested.
+Successful digestion is marked when the `exception` argument in the method overloads is null,
+otherwise no accounting is run and the exception is serialized in binary form into the `ExceptionData`
+property of `FundsTransferEvent`. If this property is null, it signifies that the event is properly digested,
+otherwise the consuming of the event must be either retried or a different event could be received thereon.
+Use method `GetFundsTransferEventException` of `AccountingSession` to
+obtain the exception recorded in the event, if any. Events with digestion failures are automatically recorded
+by Domos Logic components which understand funds transfer communication, like `FundsTransferManager`
+and `WorkflowFundsTransferManager`. Form more information, see
+Domos [Logic](https://github.com/grammophone/Grammophone.Domos.Logic).
