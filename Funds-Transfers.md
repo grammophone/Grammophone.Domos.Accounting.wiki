@@ -1,5 +1,5 @@
 ## Overview
-Domos supports funds transfers through financial institutions directly. A request for a funds transfer is
+Domos supports funds transfers through financial institution gateways directly. A request for a funds transfer is
 captured in `FundsTransferRequest` entities. A request references two accounts; one in property `MainAccount`
 which is the target of the amount transferred, ingoing or outgoing, and if the operation is outgoing,
 it also references in property `TransferAccount` the account which holds the amount under transfer.
