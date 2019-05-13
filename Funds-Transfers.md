@@ -18,6 +18,8 @@ use, and optionally an `IBankingDetail` implementation which holds encrypted ban
 the transfer refers to. There are also low-level overloads where `MainAccount`, `TransferAccount` and
 `EncryptedBankAccountInfo` are specified arbitrarily. All overloads return `AccountingSession.ActionResult`
 for easy interface with the Workflow of Domos Logic.
+See [Interface to Logic's Workflow](https://github.com/grammophone/Grammophone.Domos.Accounting/wiki/Interface-to-Logic's-Workflow)
+if a workflow state transition is bound to a funds transfer operation.
 
 ## Batching funds transfer requests
 Enroll a collection of funds transfer requests under a `FundsTransferBatch` using `EnrollRequestsIntoBatchAsync` by
@@ -33,6 +35,9 @@ Use one of the `AddFundsTransferEventAsync` overloads to record an event for a r
 Depending on the event's `Type`, default accounting is executed moving funds between the request's
 `MainAccount`, `TransferAccount` and the batch's `CreditSystem`. If you want to append more `Posting`s
 or `Remittances` to the `Journal` being produced, specify a function to do so in the `asyncJournalAppendAction`
-argument. All method overloads return the standard `AccountingAction.ActionResult` which facilitates
-connection with the Workflow of Domos Logic. 
+argument. All method overloads return the standard `AccountingSession.ActionResult` which facilitates
+connection with the Workflow of Domos Logic.
+See [Interface to Logic's Workflow](https://github.com/grammophone/Grammophone.Domos.Accounting/wiki/Interface-to-Logic's-Workflow)
+if a workflow state transition is bound to a funds transfer operation.
+
 
