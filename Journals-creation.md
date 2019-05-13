@@ -5,9 +5,9 @@ any empty `Journal`, or create it via any manual way. Then add postings and remi
 provided by `CreatePostingForJournal` and `CreateRemittanceForJournal` or by any manual method.
 A `Posting` is an amount move between internal accounts of a Domos domain, and all postings
 in a journal must have zero sum in a usual double-entry fashion.
-`Remittance`s are optional components of a `Journal` and reflect transfers of amounts
-outside the boundary of accounts specified in a Domos domain, flowing through financial gateways
-specified by `CreditSystem` entities. The sum of remittances amounts need not be zero.
+`Remittance` is an optional component of a `Journal` and reflects transfer of an amount
+outside the boundary of accounts specified in a Domos domain, flowing through a financial gateway
+specified by a `CreditSystem` entity. The sum of remittances amounts need not be zero.
 ![Accounting subdomain of Domos](https://raw.githubusercontent.com/grammophone/Grammophone.Domos.Accounting/master/Images/AccountingDomain.png)
 
 Set the accounts and the amounts referenced by postings and remittances by obtaining the required entities using
