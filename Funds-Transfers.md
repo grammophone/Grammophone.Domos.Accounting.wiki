@@ -8,6 +8,7 @@ containing elements of type `FundsTransferEvent`. Before submitting a transfer t
 a set of requests are packed into a `FundsTransferBatch` entity whose `Messages` property, containing elements
 of type `FundsTransferBatchMessage`, which reflect the history of communication of the Domos platform
 with the financial institution about the batch.
+![Accounting subdomain of Domos](https://raw.githubusercontent.com/grammophone/Grammophone.Domos.Accounting/master/Images/AccountingDomain.png)
 
 ## Creating a `FundsTransferRequest`
 Use any of the `CreateFundsTransferRequestAsync` overloads of `AccountSession` to create a `FundsTransferRequest`.
