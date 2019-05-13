@@ -1,6 +1,6 @@
 ## Overview
 
-One of the design requirements of Domos is the ability to integrate accounting as a workflow state transition pre-actions of the Domos [Logic](https://github.com/grammophone/Grammophone.Domos.Logic) layer. The goal is to make a workflow state transition execution include all accounting required as an atomic operation.
+One of the design requirements of Domos is the ability to integrate accounting as workflow state transitions pre-actions of the Domos [Logic](https://github.com/grammophone/Grammophone.Domos.Logic) layer. The goal is to make a workflow state transition execution include all accounting required as an atomic operation.
 
 ## Interfacing to Domos Logic
 For easy interface with Domos Logic workflow actions, make your `AccountingSession` methods return
