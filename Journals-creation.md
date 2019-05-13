@@ -7,7 +7,7 @@ A `Posting` is an amount move between internal accounts of a Domos domain, and a
 in a journal must have zero sum in a usual double-entry fashion.
 `Remittance` is an optional component of a `Journal` and reflects transfer of an amount
 outside the boundary of accounts specified in a Domos domain, flowing through a financial gateway
-specified by a `CreditSystem` entity. The sum of remittances amounts need not be zero.
+specified by a `CreditSystem` entity. The sum of amounts of remittances in a journal need not be zero.
 ![Accounting subdomain of Domos](https://raw.githubusercontent.com/grammophone/Grammophone.Domos.Accounting/master/Images/AccountingDomain.png)
 
 Set the accounts and the amounts referenced by postings and remittances by obtaining the required entities using
