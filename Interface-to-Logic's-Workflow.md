@@ -1,1 +1,17 @@
-(coming soon)
+## Overview
+
+One of the design requirements of Domos is the ability to integrate accounting as a workflow state transition pre-actions of the Domos [Logic](https://github.com/grammophone/Grammophone.Domos.Logic) layer. The goal is to make a workflow state transition execution include all accounting required as an atomic operation.
+
+## Interfacing to Domos Logic
+For easy interface with Domos Logic workflow actions, make your `AccountingSession` methods return
+an instance of the nested type `AccountingSession.ActionResult`. This type has two optional properties to set,
+`Journal` and `FundsTransferEvent`. Set any of these your method has produced.
+The `AccountingSession.ActionResult` type enables use of the Logic's `AccountingAction` abstract class which,
+when derived from, takes care of connecting the accounting results to the `StateTransition` being produced.
+Of course, you are not limited to this helper action class and you can always
+create an action class directly derived from Logic's base `WorkflowAction` abstract class or even
+implement `IWorkflowAction` interface yourself from scratch. In this case,
+manual linking of the produced `StateTransition` to the accounting `Journal` or `FundsTransferEvent` is
+left to the implementer, if so needed.
+
+For more information, see Workflow of Domos [Logic](https://github.com/grammophone/Grammophone.Domos.Logic).
