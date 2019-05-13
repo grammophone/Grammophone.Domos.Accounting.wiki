@@ -10,10 +10,29 @@ of type `FundsTransferBatchMessage`, which reflect the history of communication 
 with the financial institution about the batch.
 ![Accounting subdomain of Domos](https://raw.githubusercontent.com/grammophone/Grammophone.Domos.Accounting/master/Images/AccountingDomain.png)
 
-## Creating a `FundsTransferRequest`
+## Creating a funds transfer request
 Use any of the `CreateFundsTransferRequestAsync` overloads of `AccountSession` to create a `FundsTransferRequest`.
 High-level overloads take as input implementations of `ITransferableFundsHolder`
 or `ITransferableFundsHolderWithBankAccount`, which specify the `MainAccount` and `TransferAccount` to
 use, and optionally an `IBankingDetail` implementation which holds encrypted banking info to which
 the transfer refers to. There are also low-level overloads where `MainAccount`, `TransferAccount` and
-`EncryptedBankAccountInfo` are specified arbitrarily.
+`EncryptedBankAccountInfo` are specified arbitrarily. All overloads return `AccountingSession.ActionResult`
+for easy interface with the Workflow of Domos Logic.
+
+## Batching funds transfer requests
+Enroll a collection of funds transfer requests under a `FundsTransferBatch` using `EnrollRequestsIntoBatchAsync` by
+specifying a `CreditSystem` representing the financial operations gateway
+and the set of requests given as `IQueryable<FundsTransferRequest>`.
+
+## Adding messages to a batch
+Use method `AddFundsTransferBatchMessageAsync` of `AccountingSession` in order to record communication
+with the financial institution gateway about a batch.
+
+## Add an event to a funds transfer request.
+Use one of the `AddFundsTransferEventAsync` overloads to record an event for a request in a batch.
+Depending on the event's `Type`, default accounting is executed moving funds between the request's
+`MainAccount`, `TransferAccount` and the batch's `CreditSystem`. If you want to append more `Posting`s
+or `Remittances` to the `Journal` being produced, specify a function to do so in the `asyncJournalAppendAction`
+argument. All method overloads return the standard `AccountingAction.ActionResult` which facilitates
+connection with the Workflow of Domos Logic. 
+
