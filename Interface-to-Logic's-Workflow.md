@@ -5,11 +5,10 @@ One of the design requirements of Domos is the ability to integrate accounting a
 ## Interfacing to Domos Logic
 For easy interface with Domos Logic workflow actions, make your `AccountingSession` methods return
 an instance of the nested type `AccountingSession.ActionResult`. This type has two optional properties to set,
-`Journal` and `FundsTransferEvent`. In your implementation of `AccountingAction.ExecuteAccountingAsync` method,
-call the `AccountingSession` method which sets any of these your accounting operation has produced.
-The `ExecuteAccountingAsync` method is automatically invoked with elevated entity access rights.
+`Journal` and `FundsTransferEvent`. Set any of these your accounting operation has produced.
 The `AccountingSession.ActionResult` type enables use of the Logic's `AccountingAction` abstract class which,
-when derived from, takes care of connecting the accounting results to the `StateTransition` being produced.
+when derived from, takes care of calling your accounting method with elevated entity access rights and
+connecting the accounting results to the `StateTransition` being produced.
 Of course, you are not limited to this helper action class and you can always
 create an action class directly derived from Logic's base `WorkflowAction` abstract class or even
 implement `IWorkflowAction` interface yourself from scratch. In this case,
